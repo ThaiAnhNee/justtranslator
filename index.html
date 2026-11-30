@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: dùng hết màn hình có tai thỏ trên iPhone; nội dung tránh vùng này bằng safe-area -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dịch &amp; Mật mã Offline</title>
+    <meta name="description" content="Dịch thuật AI, mật mã, ASCII, giấu tin, QR và OCR chạy hoàn toàn trên thiết bị của bạn." />
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E3EBE8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1D1C" />
+
+    <!-- iOS: "Thêm vào Màn hình chính" dùng apple-touch-icon (180x180) chứ không dùng icon trong manifest -->
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Offline Cipher" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  </head>
+  <body>
+    <!-- Nội dung trong #root hiện ra ngay; React thay thế nó khi nạp xong. Mạng chậm thì không bị trang trắng. -->
+    <div id="root" style="font-family: system-ui, sans-serif; padding: 2rem; text-align: center; color: #587370">
+      Đang tải ứng dụng…
+    </div>
+    <noscript>Ứng dụng cần bật JavaScript để hoạt động.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

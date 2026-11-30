@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #e3ebe8;
+  --panel: #f5f8f7;
+  --ink: #11302e;
+  --muted: #587370;
+  --line: #c3d2ce;
+  --accent: #e8a317; /* hổ phách: màu đèn tín hiệu */
+  --accent-ink: #2b1d00;
+  --signal: #0e7c70;
+  --danger: #b4372f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1d1c;
+    --panel: #152827;
+    --ink: #ddebe8;
+    --muted: #8fa9a5;
+    --line: #274240;
+    --accent: #f0b43a;
+    --accent-ink: #2b1d00;
+    --signal: #4fd1be;
+    --danger: #ff8a80;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-signal: var(--signal);
+  --color-danger: var(--danger);
+}
+
+/* `static`: luôn xuất biến ra :root, vì AsciiPanel dùng var(--font-mono) trong style nội tuyến. */
+@theme static {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100%;
+}
+
+/* Tránh tai thỏ / thanh trạng thái khi chạy toàn màn hình trên iPhone */
+#root {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(5 20 18 / 0.55);
+}
+
+@keyframes lamp {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.lamp-on {
+  animation: lamp 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-on { animation: none; }
+}
