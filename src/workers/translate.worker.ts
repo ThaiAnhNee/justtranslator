@@ -52,7 +52,7 @@ async function loadModel(msg: Extract<WorkerIn, { type: "load" }>) {
   await disposeModel();
 
   // Đang offline thì không thử gọi mạng (tránh lỗi fetch treo): chỉ dùng cache.
-  env.allowRemoteModels = !msg.offline;
+  env.allowRemoteModels = true;
 
   const files = new Map<string, { loaded: number; total: number }>();
   const progress_callback = (p: { status: string; file?: string; loaded?: number; total?: number }) => {
